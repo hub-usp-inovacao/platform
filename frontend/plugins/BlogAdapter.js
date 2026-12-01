@@ -77,7 +77,7 @@ export default (context, inject) => {
   let fetchCmsUrl = publicCmsUrl;
   
   if (process.server) {
-    fetchCmsUrl = process.env.INTERNAL_CMS_URL || "http:payload:3000//";
+    fetchCmsUrl = process.env.INTERNAL_CMS_URL || "http://payload:3000/";
   }
 
   const adapter = new BlogAdapter(context.$axios, fetchCmsUrl, publicCmsUrl);
