@@ -48,7 +48,7 @@ class Investment
       'Valor do Venture Capital',
       'Valor do Private Equity',
       'Valor do PIPE-FAPESP',
-      'Valor do Outros'
+      'Outros investimentos'
     ]
   end
 

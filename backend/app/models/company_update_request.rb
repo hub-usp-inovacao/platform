@@ -22,7 +22,7 @@ class CompanyUpdateRequest
   end
 
   def self.partners_count_header
-    row_offset_partners_count + ['Quantidade de sócios']
+    row_offset_partners_count + ['Quantos sócios a empresa possui?']
   end
 
   def self.partners_count_to_csv(count)

@@ -76,19 +76,29 @@ class Partner
 
   def self.csv_headers
     base = [
-      'Nome',
-      'Num. USP',
-      'Vínculo com a Universidade',
-      'Unidade com a qual tem vínculo',
+      'Nome completo do empreendedor que possuiu ou mantém vínculo com a USP (sem abreviações)',
+      'Número USP (Sócio 1)',
+      'Qual tipo de vínculo já possuiu ou ainda mantém com a USP?',
+      'Com qual instituto, escola ou centro é o vínculo atual ou mais recente?',
       nil
     ]
 
     row_offset + base + [
-      'Email',
-      'Telefone',
+      'Email do empreendedor',
+      'Telefone (fixo ou celular)',
       'Cargo',
       nil,
       nil
     ] + base * 4
   end
+
+  def self.other_partner_headers(number)
+      [
+        "Nome completo (Sócio #{number})",
+        "Número USP (Sócio #{number})",
+        "Qual o tipo de vínculo possuiu ou mantém com a USP (Sócio #{number})?",
+        'Com qual instituto, escola ou centro é o vínculo atual ou mais recente?',
+        nil
+      ]
+   end
 end

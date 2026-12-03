@@ -48,7 +48,7 @@ class Incubation
 
   def self.csv_headers
     row_offset + [
-      'A empresa está incubada?',
+      'A empresa está ou esteve em alguma incubadora ou Parque tecnológico?',
       'Em qual incubadora ou parque tecnológico?'
     ]
   end
