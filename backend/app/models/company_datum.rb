@@ -85,19 +85,19 @@ class CompanyDatum
   def self.csv_headers
     row_offset + [
       'CNPJ',
-      'Nome Fantasia',
-      'Razão Social',
+      'Nome Fantasia da empresa',
+      'Razão Social da empresa',
       'Ano de fundação',
-      'CNAE',
+      'CNAE (Classificação Nacional de Atividades Econômicas) da empresa',
       'Telefones',
-      'Emails',
+      'Email institucional',
       'Endereço',
       'Bairro',
       'Cidade',
       'Estado',
       'CEP'
     ] + middle_offset + [
-      'Porte',
+      'Porte (RFB)',
       'Natureza Jurídica',
       nil,
       'Situação cadastral'
