@@ -2,15 +2,15 @@
   <div class="stacked-nav-container">
     <UniversalAuspinBar />
     <div class="nav-lower">
-      <v-toolbar
-        class="custom-hidden-sm-and-down bar"
-        color="transparent"
-        width="100%"
-        flat
-      >
-        <HubNavButton class="ml-4" />
-        <v-spacer></v-spacer>
-        <div class="d-flex align-center" style="height: 100%;">
+      <v-toolbar class="bar" color="transparent" width="100%" flat>
+         <v-app-bar-nav-icon
+            class="nav-mobile-only ml-2"
+            aria-label="Abrir menu de navegação"
+            @click="$emit('toggle-drawer')"
+         />
+         <HubNavButton class="ml-4 nav-desktop-only" />
+         <v-spacer></v-spacer>
+         <div class="nav-desktop-only d-flex align-center" style="height: 100%;">
           <v-chip
             v-for="(item, i) in navItems"
             :key="i"
@@ -58,5 +58,18 @@ export default {
   background-color: rgba(255, 255, 255, 0.85);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
+}
+
+.nav-mobile-only {
+  display: none !important;
+}
+
+@media (max-width: 1279px) {
+  .nav-desktop-only {
+    display: none !important;
+  }
+  .nav-mobile-only {
+    display: inline-flex !important;
+  }
 }
 </style>

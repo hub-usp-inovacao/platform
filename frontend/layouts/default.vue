@@ -1,10 +1,6 @@
 <template>
   <v-app>
-    <StackedNavbar :navItems="navItems" />
-
-    <v-app-bar class="custom-hidden-md-and-up" color="white" dense flat fixed>
-      <v-app-bar-nav-icon @click="drawer = true"></v-app-bar-nav-icon>
-    </v-app-bar>
+    <StackedNavbar :navItems="navItems" @toggle-drawer="drawer = !drawer" />
 
     <v-navigation-drawer v-model="drawer" fixed temporary>
       <v-list nav dense>
@@ -132,17 +128,5 @@ export default {
 }
 .zoom:hover {
   transform: scale(1.1);
-}
-
-@media (min-width: 1050px) {
-  .custom-hidden-md-and-up {
-    display: none;
-  }
-}
-
-@media (max-width: 1051px) {
-  .custom-hidden-sm-and-down {
-    display: none;
-  }
 }
 </style>
