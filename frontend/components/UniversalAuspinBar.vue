@@ -5,10 +5,10 @@
       dark
       flat
       :height="barHeight + 'px'"
-      class="custom-hidden-md-and-down bar"
+      class="bar"
     >
       <div class="bar-container">
-        <div class="d-inline-flex align-center page-list">
+        <div class="d-inline-flex align-center page-list auspin-desktop-only">
           <a
             v-for="item in items"
             :key="item.title"
@@ -21,6 +21,35 @@
             </div>
           </a>
         </div>
+        <div class="auspin-mobile-only">
+          <v-menu rounded="0" offset-y min-width="240">
+            <template v-slot:activator="{ attrs, on }">
+              <v-btn
+                text
+                class="auspin-menu-btn px-2"
+                aria-label="Abrir menu de portais"
+                v-bind="attrs"
+                v-on="on"
+              >
+                <v-icon left>mdi-menu</v-icon>
+                Portais
+              </v-btn>
+            </template>
+
+            <v-list dense dark class="auspin-menu-list">
+              <v-list-item
+                v-for="item in items"
+                :key="item.title"
+                :href="item.href"
+                target="_blank"
+                :class="{ 'auspin-active': item.href == '/' }"
+              >
+                <v-list-item-title>{{ item.title }}</v-list-item-title>
+              </v-list-item>
+            </v-list>
+          </v-menu>
+        </div>
+
         <div class="d-flex">
           <div class="search-divider"></div>
           <v-menu
@@ -69,11 +98,12 @@
 export default {
   data: () => ({
     items: [
-      { title: 'AUSPIN', href: 'http://www.inovacao.usp.br/' },
+      { title: 'AUSPIN', href: 'https://auspin.usp.br/' },
       {
-        title: 'Portal do Inventor',
+        title: 'Portal do Inventor USP',
         href: 'https://uspdigital.usp.br/inventor/inicio'
       },
+      { title: 'Portal de Atendimento', href: 'https://atende.inovacao.usp.br/'},
       { title: 'Hub USP Inovação', href: '/' },
     ],
     search: ""
@@ -104,7 +134,8 @@ export default {
 }
 
 .bar-container {
-  width: 1029px;
+  width: 100%;
+  max-width: 1029px;
   padding: 0 0px;
   margin: 0 auto;
   display: flex;
@@ -160,5 +191,39 @@ export default {
 }
 .no-background-hover::before {
    background-color: transparent !important;
+}
+
+.auspin-mobile-only {
+  display: none;
+}
+
+@media (max-width: 1059px) {
+  .auspin-desktop-only {
+    display: none !important;
+  }
+  .auspin-mobile-only {
+    display: flex;
+    align-items: center;
+  }
+}
+
+.auspin-menu-btn {
+  text-transform: none;
+  letter-spacing: normal;
+  font-family: 'Ubuntu', 'Arial', sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+}
+
+.auspin-menu-list {
+  background-color: #000428 !important;
+  font-family: 'Ubuntu', 'Arial', sans-serif;
+}
+.auspin-menu-list .v-list-item {
+  color: rgba(255, 255, 255, 0.7) !important;
+}
+.auspin-menu-list .v-list-item:hover,
+.auspin-menu-list .v-list-item.auspin-active {
+  color: #fff !important;
 }
 </style>
