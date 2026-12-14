@@ -165,6 +165,7 @@ data class Company(
             "ecosystems" to 19,
             "unicorn" to 20,
             "employees" to 21,
+            "size" to 74,
 
             "address.venue" to 8,
             "address.neighborhood" to 9,
@@ -202,33 +203,40 @@ data class Company(
         }
 
         fun calculateSize(
-                employees: String?,
+                size: String?,
                 unicorn: String?,
                 classification: CompanyClassification
         ): Set<String> {
             val sizes = if (unicorn == "Unicórnio") setOf(unicorn) else emptySet()
 
-            val employeesInt = if (employees == null) 0 else employees!!.toInt()
+            val trimmed = size?.trim().orEmpty()
 
-            if (employeesInt <= 0) {
-                return sizes.plus("Não Informado")
-            }
-
-            if (classification.major == "Indústria de Transformação") {
-                when (employeesInt) {
-                    in 1..19 -> return sizes.plus("Microempresa")
-                    in 20..99 -> return sizes.plus("Pequena Empresa")
-                    in 100..499 -> return sizes.plus("Média Empresa")
-                    else -> return sizes.plus("Grande Empresa")
-                }
+            return if (trimmed.isEmpty()) {
+               sizes.plus("Não Informado")
             } else {
-                when (employeesInt) {
-                    in 1..9 -> return sizes.plus("Microempresa")
-                    in 10..49 -> return sizes.plus("Pequena Empresa")
-                    in 50..99 -> return sizes.plus("Média Empresa")
-                    else -> return sizes.plus("Grande Empresa")
-                }
+               sizes.plus(trimmed)
             }
+            // val employeesInt = if (employees == null) 0 else employees!!.toInt()
+
+            // if (employeesInt <= 0) {
+            //     return sizes.plus("Não Informado")
+            // }
+
+            // if (classification.major == "Indústria de Transformação") {
+            //     when (employeesInt) {
+            //         in 1..19 -> return sizes.plus("Microempresa")
+            //         in 20..99 -> return sizes.plus("Pequena Empresa")
+            //         in 100..499 -> return sizes.plus("Média Empresa")
+            //         else -> return sizes.plus("Grande Empresa")
+            //     }
+            // } else {
+            //     when (employeesInt) {
+            //         in 1..9 -> return sizes.plus("Microempresa")
+            //         in 10..49 -> return sizes.plus("Pequena Empresa")
+            //         in 50..99 -> return sizes.plus("Média Empresa")
+            //         else -> return sizes.plus("Grande Empresa")
+            //     }
+            // }
         }
 
         fun formatIncubated(incubated: String?): String? {
@@ -299,7 +307,8 @@ data class Company(
                 classification = classification,
                 cnae = row[propertyToIndex["cnae"]!!],
                 cnpj = row[propertyToIndex["cnpj"]!!],
-                companySize = calculateSize(row[propertyToIndex["employees"]!!], row[propertyToIndex["unicorn"]!!], classification),
+               //  companySize = calculateSize(row[propertyToIndex["employees"]!!], row[propertyToIndex["unicorn"]!!], classification),
+                companySize = calculateSize(row.getOrNull(propertyToIndex["size"]!!), row[propertyToIndex["unicorn"]!!], classification),
                 corporateName = row[propertyToIndex["corporateName"]!!],
                 description = row[propertyToIndex["description"]!!],
                 ecosystems = splitAndTrim(row[propertyToIndex["ecosystems"]!!], ';'),
