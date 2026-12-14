@@ -11,14 +11,14 @@ function translateKey(text) {
 /**
  * Send POST request to register Company
  */
-export default async (data, logo) => {
+export default async (data) => {
   const form = new FormData();
 
   form.append("company", JSON.stringify(data.company));
 
-  if (logo) {
-    form.append("logo", logo);
-  }
+//   if (logo) {
+//     form.append("logo", logo);
+//   }
 
   return fetch(`${process.env.BACKEND_URL}/v2/company`, {
     method: "POST",

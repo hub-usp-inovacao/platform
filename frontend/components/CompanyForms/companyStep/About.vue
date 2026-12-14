@@ -15,7 +15,7 @@
         </v-container>
       </div>
 
-      <div class="mt-5 text-h6 font-weight-regular">
+      <!-- <div class="mt-5 text-h6 font-weight-regular">
         Logo
         <v-divider />
         <v-container>
@@ -38,7 +38,7 @@
             @input="handleLogoUpload"
           />
         </v-container>
-      </div>
+      </div> -->
 
       <div class="mt-5 text-h6 font-weight-regular">
         Tecnologias
@@ -125,7 +125,7 @@ export default {
     LongTextInput,
     URLInput,
     Dropdown,
-    ImageUploader,
+   //  ImageUploader,
   },
   data: () => ({
     odsList: [
@@ -159,8 +159,8 @@ export default {
       ods: "company_forms/odss",
       socialMedias: "company_forms/socialMedias",
       url: "company_forms/site",
-      logo: "company_forms/logo",
-      logoFile: "company_forms/logoFile",
+      // logo: "company_forms/logo",
+      // logoFile: "company_forms/logoFile",
     }),
   },
   created() {
@@ -174,8 +174,8 @@ export default {
       setOdss: "company_forms/setOdss",
       setSocialMedias: "company_forms/setSocialMedias",
       setUrl: "company_forms/setSite",
-      setLogo: "company_forms/setLogo",
-      setLogoFile: "company_forms/setLogoFile",
+      // setLogo: "company_forms/setLogo",
+      // setLogoFile: "company_forms/setLogoFile",
     }),
     async getExistentLogo() {
       if (!this.logo) return;
