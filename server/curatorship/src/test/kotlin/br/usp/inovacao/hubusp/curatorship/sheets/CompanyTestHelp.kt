@@ -47,8 +47,11 @@ fun Company.toRow(): List<String?> {
         incubated,
         ecosystems?.joinToString(";")
     )
+    val sizeValue = companySize?.firstOrNull { it != "Unicórnio" }
+    val unicornValue = if (companySize?.contains("Unicórnio") == true) "Unicórnio" else null
 
-    val middleOffset = MutableList(13) { null }
+    val middleOffset = MutableList<String?>(13) { null }
+    middleOffset[0] = unicornValue
 
     val firstPartner: List<String?>
     if (partners!!.size > 0) {
@@ -92,7 +95,8 @@ fun Company.toRow(): List<String?> {
         }
     }
 
-    val tail = MutableList(20) { null }
+    val tail = MutableList<String?>(20) { null }
+    tail[11] = sizeValue
 
     return lead + middleOffset + firstPartner + partnersOffset + otherPartners + tail
 }
@@ -138,7 +142,7 @@ class CompanyTestHelp {
             technologies = setOf("foo bar baz"),
             phones = setOf("(11) 987288877"),
             logo = "https://drive.google.com/...",
-            companySize = setOf("Média Empresa"),
+            companySize = setOf("EPP"),
             cnae = "66.13-4-00",
             classification = VALID_CLASSIFICATION_RECORD,
             partners = listOf(VALID_PARTNER_RECORD)

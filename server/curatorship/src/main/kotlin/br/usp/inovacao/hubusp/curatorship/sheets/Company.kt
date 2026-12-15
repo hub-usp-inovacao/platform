@@ -205,7 +205,6 @@ data class Company(
         fun calculateSize(
                 size: String?,
                 unicorn: String?,
-                classification: CompanyClassification
         ): Set<String> {
             val sizes = if (unicorn == "Unicórnio") setOf(unicorn) else emptySet()
 
@@ -308,7 +307,7 @@ data class Company(
                 cnae = row[propertyToIndex["cnae"]!!],
                 cnpj = row[propertyToIndex["cnpj"]!!],
                //  companySize = calculateSize(row[propertyToIndex["employees"]!!], row[propertyToIndex["unicorn"]!!], classification),
-                companySize = calculateSize(row.getOrNull(propertyToIndex["size"]!!), row[propertyToIndex["unicorn"]!!], classification),
+                companySize = calculateSize(row.getOrNull(propertyToIndex["size"]!!), row[propertyToIndex["unicorn"]!!]),
                 corporateName = row[propertyToIndex["corporateName"]!!],
                 description = row[propertyToIndex["description"]!!],
                 ecosystems = splitAndTrim(row[propertyToIndex["ecosystems"]!!], ';'),

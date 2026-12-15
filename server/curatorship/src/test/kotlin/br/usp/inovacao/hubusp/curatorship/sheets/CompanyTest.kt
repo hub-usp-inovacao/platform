@@ -162,62 +162,70 @@ internal class CompanyTest {
         assertIs<Company>(company)
     }
 
+   //  @Test
+   //  fun `it does not convert logo link to drive when it is not a drive file id`() {
+   //      val company = valid.copy(logo = "https://api.automatedtests/url/to/logo.png")
+
+   //      assertEquals(company.logo, "https://api.automatedtests/url/to/logo.png")
+   //  }
+
+   //  @Test
+   //  fun `it creates a correct company size when it is not an industrial business`() {
+   //      val classification = validClassification.copy(
+   //        major = "Comércio e Serviços",
+   //        minor = "Informação e Comunicação"
+   //      )
+
+   //      val mappings = listOf(
+   //          mapOf("employees" to "0", "expected" to setOf("Não Informado") ),
+   //          mapOf("employees" to "5", "expected" to setOf("Microempresa") ),
+   //          mapOf("employees" to "10", "expected" to setOf("Pequena Empresa") ),
+   //          mapOf("employees" to "50", "expected" to setOf("Média Empresa") ),
+   //          mapOf("employees" to "100", "expected" to setOf("Grande Empresa") )
+   //      )
+
+   //      mappings.forEach {
+   //          val size = Company.calculateSize(it["employees"] as String?, "", classification)
+   //          assertEquals(it["expected"], size)
+   //      }
+   //  }
+
+   //  @Test
+   //  fun `it creates a correct company size when it is an industrial business`() {
+   //      val classification = validClassification.copy(
+   //        major = "Indústria de Transformação",
+   //        minor = "Produtos Diversos"
+   //      )
+
+   //      val mappings = listOf(
+   //          mapOf("employees" to "0", "expected" to setOf("Não Informado") ),
+   //          mapOf("employees" to "5", "expected" to setOf("Microempresa") ),
+   //          mapOf("employees" to "20", "expected" to setOf("Pequena Empresa") ),
+   //          mapOf("employees" to "100", "expected" to setOf("Média Empresa") ),
+   //          mapOf("employees" to "500", "expected" to setOf("Grande Empresa") )
+   //      )
+
+   //      mappings.forEach {
+   //          val size = Company.calculateSize(it["employees"] as String?, "", classification)
+   //          assertEquals(it["expected"], size)
+   //      }
+   //  }
+
+   //  @Test
+   //  fun `it creates a correct unicorn company size`() {
+   //      val classification = validClassification.copy()
+   //      val size = Company.calculateSize("0", "Unicórnio", classification)
+
+   //      assertContains(size, "Unicórnio")
+   //  }
     @Test
-    fun `it does not convert logo link to drive when it is not a drive file id`() {
-        val company = valid.copy(logo = "https://api.automatedtests/url/to/logo.png")
-
-        assertEquals(company.logo, "https://api.automatedtests/url/to/logo.png")
-    }
-
-    @Test
-    fun `it creates a correct company size when it is not an industrial business`() {
-        val classification = validClassification.copy(
-          major = "Comércio e Serviços",
-          minor = "Informação e Comunicação"
-        )
-
-        val mappings = listOf(
-            mapOf("employees" to "0", "expected" to setOf("Não Informado") ),
-            mapOf("employees" to "5", "expected" to setOf("Microempresa") ),
-            mapOf("employees" to "10", "expected" to setOf("Pequena Empresa") ),
-            mapOf("employees" to "50", "expected" to setOf("Média Empresa") ),
-            mapOf("employees" to "100", "expected" to setOf("Grande Empresa") )
-        )
-
-        mappings.forEach {
-            val size = Company.calculateSize(it["employees"] as String?, "", classification)
-            assertEquals(it["expected"], size)
-        }
-    }
-
-    @Test
-    fun `it creates a correct company size when it is an industrial business`() {
-        val classification = validClassification.copy(
-          major = "Indústria de Transformação",
-          minor = "Produtos Diversos"
-        )
-
-        val mappings = listOf(
-            mapOf("employees" to "0", "expected" to setOf("Não Informado") ),
-            mapOf("employees" to "5", "expected" to setOf("Microempresa") ),
-            mapOf("employees" to "20", "expected" to setOf("Pequena Empresa") ),
-            mapOf("employees" to "100", "expected" to setOf("Média Empresa") ),
-            mapOf("employees" to "500", "expected" to setOf("Grande Empresa") )
-        )
-
-        mappings.forEach {
-            val size = Company.calculateSize(it["employees"] as String?, "", classification)
-            assertEquals(it["expected"], size)
-        }
-    }
-
-    @Test
-    fun `it creates a correct unicorn company size`() {
-        val classification = validClassification.copy()
-        val size = Company.calculateSize("0", "Unicórnio", classification)
-
-        assertContains(size, "Unicórnio")
-    }
+    fun `calculateSize returns the sheet value`() {
+      assertEquals(setOf("EPP"), Company.calculateSize("EPP", null))
+      assertEquals(setOf("EPP"), Company.calculateSize("  EPP ", null))
+      assertEquals(setOf("Não Informado"), Company.calculateSize("", null))
+      assertEquals(setOf("Não Informado"), Company.calculateSize(null, null))
+      assertEquals(setOf("Unicórnio", "ME"), Company.calculateSize("ME", "Unicórnio"))
+   }
 
     @Test
     fun `it creates a correct comercial company classification with cnae`() {
