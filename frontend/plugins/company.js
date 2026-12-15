@@ -1,9 +1,9 @@
 const companyConsts = {
   sizes: [
-    "Microempresa",
-    "Pequena Empresa",
-    "Média Empresa",
-    "Grande Empresa",
+    "MEI",
+    "ME",
+    "EPP",
+    "DEMAIS",
     "Unicórnio",
     "Não Informado",
   ],
