@@ -215,27 +215,6 @@ data class Company(
             } else {
                sizes.plus(trimmed)
             }
-            // val employeesInt = if (employees == null) 0 else employees!!.toInt()
-
-            // if (employeesInt <= 0) {
-            //     return sizes.plus("Não Informado")
-            // }
-
-            // if (classification.major == "Indústria de Transformação") {
-            //     when (employeesInt) {
-            //         in 1..19 -> return sizes.plus("Microempresa")
-            //         in 20..99 -> return sizes.plus("Pequena Empresa")
-            //         in 100..499 -> return sizes.plus("Média Empresa")
-            //         else -> return sizes.plus("Grande Empresa")
-            //     }
-            // } else {
-            //     when (employeesInt) {
-            //         in 1..9 -> return sizes.plus("Microempresa")
-            //         in 10..49 -> return sizes.plus("Pequena Empresa")
-            //         in 50..99 -> return sizes.plus("Média Empresa")
-            //         else -> return sizes.plus("Grande Empresa")
-            //     }
-            // }
         }
 
         fun formatIncubated(incubated: String?): String? {
@@ -306,7 +285,6 @@ data class Company(
                 classification = classification,
                 cnae = row[propertyToIndex["cnae"]!!],
                 cnpj = row[propertyToIndex["cnpj"]!!],
-               //  companySize = calculateSize(row[propertyToIndex["employees"]!!], row[propertyToIndex["unicorn"]!!], classification),
                 companySize = calculateSize(row.getOrNull(propertyToIndex["size"]!!), row[propertyToIndex["unicorn"]!!]),
                 corporateName = row[propertyToIndex["corporateName"]!!],
                 description = row[propertyToIndex["description"]!!],
